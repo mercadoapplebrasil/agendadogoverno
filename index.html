@@ -9,7 +9,7 @@ body{font-family:Inter,-apple-system,"Helvetica Neue",Arial,sans-serif;backgroun
 a{color:var(--ac)}main{max-width:680px;margin:0 auto;padding:0 16px 48px}
 .topo{position:sticky;top:0;z-index:5;background:rgba(246,246,244,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
 .topo div{max-width:680px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:10px}
-.topo svg{width:30px;height:30px;flex:none}.topo b{font-size:17px;font-weight:800;letter-spacing:-.01em}.topo span.h{margin-left:auto;font-size:13px;color:var(--ap);font-variant-numeric:tabular-nums}
+.topo>div>svg{width:30px;height:30px;flex:none}.topo .ic{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--ln);background:transparent;color:var(--tx);display:grid;place-items:center;cursor:pointer;padding:0}.topo .ic svg{width:19px;height:19px}.topo .ic:first-of-type{margin-left:auto}.topo .h+.ic:first-of-type{margin-left:0}.topo b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.topo .beta{flex:none}@media(max-width:480px){.topo .h~.ic{width:34px;height:34px}.topo:has(.h) .beta{display:none}}.topo div{gap:8px}.topo b{font-size:17px;font-weight:800;letter-spacing:-.01em}.topo span.h{margin-left:auto;font-size:12px;color:var(--ap);font-variant-numeric:tabular-nums}
 .beta{font-size:10.5px;font-weight:800;letter-spacing:.08em;background:var(--ac);color:#fff;border-radius:99px;padding:3px 8px}
 h1{font-size:30px;line-height:1.12;letter-spacing:-.025em;font-weight:800;text-wrap:balance}
 h2{font-size:20px;letter-spacing:-.015em;font-weight:800;margin:34px 0 12px}
@@ -25,7 +25,8 @@ article p{margin:0 0 14px;font-size:17px;line-height:1.62}article h4{font-size:1
 .fontes li{list-style:none;padding:9px 0;border-top:1px solid var(--ln);font-size:14.5px}.fontes a{font-weight:600}
 .lista li{list-style:none;display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--ln)}.lista li:first-child{border-top:0}
 .lista time{flex:none;width:56px;font-weight:800;font-variant-numeric:tabular-nums}.lista small{display:block;color:var(--ap);font-size:13.5px}
-.vazio{color:var(--ap);font-size:15px}.ouvir{display:flex;gap:8px;margin:2px 0 16px}.ouvir button{min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--tx);background:var(--tx);color:var(--bg);font:inherit;font-family:Inter,sans-serif;font-weight:700;font-size:15px;cursor:pointer}
+.vazio{color:var(--ap);font-size:15px}
+.antigo{margin-bottom:10px}.antigo summary{cursor:pointer;display:flex;gap:12px;align-items:baseline;font-weight:700;list-style:none}.antigo summary::-webkit-details-marker{display:none}.antigo summary time{flex:none;width:52px;font-variant-numeric:tabular-nums;color:var(--ap)}.antigo[open] summary{margin-bottom:14px}.antigo p{margin:0 0 12px;font-size:16px;line-height:1.6}.antigo h4{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ap);margin:16px 0 8px}.ouvir{display:flex;gap:8px;margin:2px 0 16px}.ouvir button{min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--tx);background:var(--tx);color:var(--bg);font:inherit;font-family:Inter,sans-serif;font-weight:700;font-size:15px;cursor:pointer}
 .ouvirAviso{font-family:Inter,sans-serif!important;font-size:14px!important;line-height:1.4!important;background:#fdf0cf;color:#5c3d00;border-radius:10px;padding:10px 12px;margin:-6px 0 16px!important}.ouvirAviso::first-letter{float:none!important;font-size:inherit!important;padding:0!important;font-weight:inherit!important}
 .ouvir #ouvirVel{background:transparent;color:var(--tx);min-width:56px;padding:0 10px}article p.lendo{background:linear-gradient(transparent 60%,rgba(242,169,0,.35) 0)}:root{--bg:#f4f6f9;--tx:#0f2033;--ap:#51606f;--ln:#dbe1e8;--r:10px;--am:#f2a900}
 body,.bt{font-family:"IBM Plex Sans",Inter,sans-serif}.topo{background:rgba(244,246,249,.93)}.topo b{font-weight:700}
@@ -36,13 +37,13 @@ h1,h2,article h3,.lista b{font-weight:700}h1{font-size:31px}
 article.card{border-top:5px solid #12355b;border-radius:4px 4px var(--r) var(--r)}
 h2{display:flex;align-items:center;gap:10px}h2::before{content:"";width:10px;height:10px;background:var(--am);border-radius:2px}
 .lista time{width:62px;font-size:15px;color:#12355b;background:#e6edf5;border-radius:6px;padding:4px 0;text-align:center;align-self:flex-start;font-weight:600}</style></head><body>
-<header class="topo"><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Agenda do Governo"><rect y="2" width="32" height="30" rx="7" fill="#12355b"/><path d="M0 9a7 7 0 0 1 7-7h18a7 7 0 0 1 7 7v3H0z" fill="#f2a900"/><rect x="8" width="3.4" height="7.5" rx="1.7" fill="#12355b"/><rect x="20.6" width="3.4" height="7.5" rx="1.7" fill="#12355b"/><text id="DIA" x="16" y="26.4" text-anchor="middle" font-family="IBM Plex Mono,Menlo,monospace" font-weight="700" font-size="13" fill="#fff">18</text></svg><b>Agenda do Governo</b><span class="beta">BETA</span><span class="h" id="hora"></span></div></header>
+<header class="topo"><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Agenda do Governo"><rect y="2" width="32" height="30" rx="7" fill="#12355b"/><path d="M0 9a7 7 0 0 1 7-7h18a7 7 0 0 1 7 7v3H0z" fill="#f2a900"/><rect x="8" width="3.4" height="7.5" rx="1.7" fill="#12355b"/><rect x="20.6" width="3.4" height="7.5" rx="1.7" fill="#12355b"/><text id="DIA" x="16" y="26.4" text-anchor="middle" font-family="IBM Plex Mono,Menlo,monospace" font-weight="700" font-size="13" fill="#fff">18</text></svg><b>Agenda do Governo</b><span class="beta">BETA</span><span class="h" id="hora"></span><button class="ic" id="btAtualizar" type="button" aria-label="Atualizar a página"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="ic" id="btCompartilhar" type="button" aria-label="Compartilhar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></header>
 <main>
-<section class="capa"><span class="tag">Post do dia · sexta, 18/12/2026</span>
+<section class="capa"><!--DATA:INICIO--><span class="tag">Post do dia · sexta, 18/12/2026</span><!--DATA:FIM-->
 <h1 style="margin-top:12px">O que Brasília decidiu hoje, em um post.</h1>
 <p class="sub">Governo, Congresso e STF, em linguagem direta e sem opinião. Escrito por inteligência artificial a partir de fontes oficiais.</p></section>
 
-<article class="card"><span class="tag">Congresso e governo</span>
+<!--POST:INICIO--><article class="card"><span class="tag">Congresso e governo</span>
 <h3>Orçamento de 2027 aprovado, dois ministros confirmados e o Desenrola 3.0 na mesa do presidente</h3>
 <div class="ouvir" id="ouvirBox" hidden><button type="button" id="ouvir" aria-live="polite">▶ Ouvir o post</button><button type="button" id="ouvirVel" aria-label="Velocidade da leitura">1x</button></div><div class="ouvirAviso" id="ouvirAviso" hidden>O áudio não tocou aqui. Tire o iPhone do modo silencioso (chave lateral) e aumente o volume. Se continuar mudo, abra esta página no Safari.</div>
 <p>O Congresso encerra o ano de votações com a peça mais importante entregue. O Orçamento de 2027 foi aprovado e segue para a sanção. O texto prevê salário mínimo de R$ 1.741 a partir de 1º de janeiro.</p>
@@ -51,27 +52,31 @@ h2{display:flex;align-items:center;gap:10px}h2::before{content:"";width:10px;hei
 <p>A semana ainda teve duas definições. O projeto do ajuste fiscal foi sancionado sem vetos e virou a Lei 15.588, com cobrança de 5% sobre grandes empresas de tecnologia a partir de abril de 2027. E o STF concluiu o julgamento da Lei da Dosimetria e manteve a validade da lei.</p>
 <p>Hoje também vence o prazo da segunda parcela do 13º salário: como o dia 20 cai num domingo, o pagamento tem de sair até esta sexta. O recesso parlamentar começa em 23 de dezembro e vai até 1º de fevereiro.</p>
 <h4>De onde vêm os dados</h4>
-<ul class="fontes"><li>Fatos e datas conferidos em fontes oficiais pela <a href="https://folhinhadobrasil.com.br/">Folhinha do Brasil</a>, atualizada em 18/12/2026. Na versão final, cada parágrafo leva o link direto da fonte oficial (Planalto, Agência Câmara, Agência Senado, STF, Banco Central).</li></ul></article>
+<ul class="fontes"><li>Fatos e datas conferidos em fontes oficiais pela <a href="https://folhinhadobrasil.com.br/">Folhinha do Brasil</a>, que acompanha Planalto, Diário Oficial, Câmara, Senado, STF, Banco Central e IBGE.</li></ul></article><!--POST:FIM-->
 
 <h2>Próximas datas</h2>
-<div class="card"><ul class="lista">
-<li><time>23/12</time><span><b>Começa o recesso parlamentar</b><small>Pausa até 1º de fevereiro</small></span></li>
-<li><time>01/01</time><span><b>Novo salário mínimo e perdão das dívidas do MEI</b><small>R$ 1.741 previsto no Orçamento · teto do MEI sobe para R$ 110 mil</small></span></li>
-<li><time>01/01</time><span><b>Começa a cobrança da CBS</b><small>Primeiro ano da reforma tributária do consumo</small></span></li>
-<li><time>05/01</time><span><b>Posse de Lula</b><small>Começa o quarto mandato, com os novos ministros</small></span></li>
-<li><time>06/01</time><span><b>Posse dos governadores</b><small>Os eleitos em outubro assumem</small></span></li>
-<li><time>27/01</time><span><b>Primeiro Copom de 2027</b><small>Decisão dos juros às 18h30</small></span></li>
-</ul></div>
+<div class="card"><ul class="lista"><!--AGENDA:INICIO-->
+<li><time>23/12</time><span><b>Começa o recesso parlamentar</b><small>Pausa até 1º de fevereiro.</small></span></li>
+<li><time>25/12</time><span><b>Natal</b><small>Feriado nacional e a data mais forte do comércio.</small></span></li>
+<li><time>01/01</time><span><b>Perdão das dívidas do MEI</b><small>O perdão automático entra em vigor e o teto do MEI sobe para R$ 110 mil.</small></span></li>
+<li><time>01/01</time><span><b>Começa a cobrança da CBS</b><small>Primeiro ano da reforma tributária do consumo. A alíquota de referência aprovada pelo Senado é de 10,5%.</small></span></li>
+<li><time>01/01</time><span><b>Novo salário mínimo</b><small>R$ 1.741 previsto no Orçamento de 2027.</small></span></li>
+<li><time>05/01</time><span><b>Posse de Lula</b><small>Começa o quarto mandato, com os novos ministros.</small></span></li>
+<!--AGENDA:FIM--></ul></div>
 
 <h2>Posts anteriores</h2>
-<div class="card"><p class="vazio">O arquivo começa hoje. A cada dia útil entra um post novo aqui.</p></div>
+<!--ARQUIVO:INICIO--><div class="card"><p class="vazio">O arquivo começa hoje. A cada dia útil com novidade entra um post novo aqui.</p></div><!--ARQUIVO:FIM-->
 
 <h2>Como este blog funciona</h2>
 <div class="card"><p>Todo dia útil uma inteligência artificial lê o que saiu nas fontes oficiais (Planalto, Diário Oficial, Câmara, Senado, STF, Banco Central e IBGE) e escreve um post só, em tom neutro: o que aconteceu, quem decidiu e o que muda. Sem opinião e sem partido.</p>
 <p style="margin-top:10px">Para a contagem de dias e o placar das promessas, a casa é a <a href="https://folhinhadobrasil.com.br/">Folhinha do Brasil</a>.</p></div>
 <p class="rod">Agenda do Governo · versão beta de 18/12/2026 · site independente, sem vínculo com o governo federal.</p>
 </main>
-<script>function hora(){var e=document.getElementById('hora');if(!e)return;try{e.textContent='Brasília '+new Date().toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'});}catch(x){}}hora();setInterval(hora,20000);
+<script>document.getElementById('btAtualizar').addEventListener('click',function(){location.reload()});
+document.getElementById('btCompartilhar').addEventListener('click',function(){var b=this,d={title:document.title,url:location.href.split('#')[0]};
+ function copia(){try{navigator.clipboard.writeText(d.url).then(function(){b.style.color='var(--ac)';setTimeout(function(){b.style.color=''},1500)})}catch(e){}}
+ if(navigator.share){navigator.share(d).catch(function(){})}else copia()});
+function hora(){var e=document.getElementById('hora');if(!e)return;try{e.title='Horário de Brasília';e.textContent=new Date().toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'});}catch(x){}}hora();setInterval(hora,20000);
 try{document.getElementById('DIA').textContent=new Date().toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit'})}catch(e){}
 (function(){var S=window.speechSynthesis,box=document.getElementById('ouvirBox');if(!S||!window.SpeechSynthesisUtterance||!box)return;box.hidden=false;
 var bt=document.getElementById('ouvir'),bv=document.getElementById('ouvirVel'),art=box.closest('article'),vels=[1,1.25,1.5,0.85],vi=0,estado='parado',fila=[],i=0,tocou=false,av=document.getElementById('ouvirAviso');
