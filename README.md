@@ -1,4 +1,4 @@
-# agendadogoverno.com.br (beta)
+# agendadogoverno.com.br
 
 Blog com um post por dia, escrito por IA a partir de notícias já conferidas. Site estático no GitHub Pages (branch main, raiz).
 
@@ -7,4 +7,6 @@ Blog com um post por dia, escrito por IA a partir de notícias já conferidas. S
 - `tools/post.py` e `tools/config.json`: o robô do post do dia e as instruções de escrita.
 - `.github/workflows/post.yml`: roda o robô todo dia. Precisa do segredo `ANTHROPIC_API_KEY` do repositório.
 
-Enquanto for beta, fica fora do Google (robots.txt e meta noindex).
+Aberto em 28/12/2026 (versão 1.0). `google5dd4744fd3b29297.html` verifica o Search Console (não apagar).
+
+O robô tem mais de um horário porque o GitHub atrasa. Ele só escreve se houver notícia que não estava no último post, e no máximo um post por dia.

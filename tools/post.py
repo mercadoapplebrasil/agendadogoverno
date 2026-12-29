@@ -247,6 +247,10 @@ def impressao(itens):
     return hashlib.sha1("\n".join(sorted(it["url"] + "|" + it["titulo"] + "|" + it["resumo"] for it in itens)).encode("utf-8")).hexdigest()[:16]
 
 
+def digital(it):
+    return hashlib.sha1((it["url"] + "|" + it["titulo"] + "|" + it["resumo"]).encode("utf-8")).hexdigest()[:12]
+
+
 def main():
     posts = json.load(open(ARQ_POSTS, encoding="utf-8"))
     if "--montar" in sys.argv:
@@ -264,6 +268,8 @@ def main():
         motivo = "o post de hoje já saiu"
     elif posts and posts[0].get("impressao") == marca and not os.environ.get("FORCAR"):
         motivo = "as notícias da fonte são as mesmas do último post"
+    elif posts and "itens" in posts[0] and all(digital(it) in posts[0]["itens"] for it in itens) and not os.environ.get("FORCAR"):
+        motivo = "todas as notícias da fonte já estavam no último post"
     elif not os.environ.get("ANTHROPIC_API_KEY") and not os.environ.get("RESPOSTA_ARQUIVO"):
         motivo = "falta o segredo ANTHROPIC_API_KEY no repositório"
         aviso("Post do dia não escrito: falta o segredo ANTHROPIC_API_KEY em Settings › Secrets and variables › Actions.")
@@ -283,6 +289,7 @@ def main():
         monta(posts, agenda)
         raise SystemExit(f"post: a resposta da API não passou na conferência ({erro}); nada foi publicado")
     post["impressao"] = marca
+    post["itens"] = [digital(it) for it in itens]
     posts.insert(0, post)
     json.dump(posts[: CFG.get("guarda_max", 120)], open(ARQ_POSTS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     monta(posts, agenda)

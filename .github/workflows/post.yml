@@ -1,10 +1,15 @@
-# Post do dia: de segunda a sexta às 7h20 (depois da atualização da Folhinha), horário de Brasília.
+# Post do dia: de segunda a sexta às 6h37, 7h20, 8h07, 9h43 e 11h13 de Brasília (depois da atualização da Folhinha).
+# São vários horários porque o GitHub atrasa ou pula; sai no máximo um post por dia, e só com notícia nova.
 # Lê as notícias já conferidas do site-fonte, pede o texto à API da Anthropic e publica. Ver tools/post.py.
 # Precisa do segredo ANTHROPIC_API_KEY (Settings › Secrets and variables › Actions). Sem ele, só atualiza a agenda.
 name: Post do dia
 on:
   schedule:
+    - cron: "37 9 * * 1-5"
     - cron: "20 10 * * 1-5"
+    - cron: "7 11 * * 1-5"
+    - cron: "43 12 * * 1-5"
+    - cron: "13 14 * * 1-5"
   workflow_dispatch:
 permissions:
   contents: write
