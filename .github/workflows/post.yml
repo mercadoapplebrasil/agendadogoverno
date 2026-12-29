@@ -28,10 +28,10 @@ jobs:
         run: python3 tools/post.py
       - name: publica se mudou
         run: |
-          if git diff --quiet; then echo "nada mudou"; exit 0; fi
+          git add index.html posts.json sitemap.xml post
+          if git diff --cached --quiet; then echo "nada mudou"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html posts.json
           git commit -m "Post do dia $(TZ=America/Sao_Paulo date +%d/%m)"
           git pull --rebase -q
           git push

@@ -10,10 +10,12 @@ O que faz, em ordem:
    Sem a chave, avisa e termina sem erro.
 4. Confere o que voltou (tamanho, formato, nada de link ou HTML no texto) e grava em posts.json.
 5. Remonta os blocos do index.html entre os marcadores DATA, POST, AGENDA e ARQUIVO.
+6. Grava uma página própria para cada post em post/AAAA-MM-DD-titulo/ e refaz o sitemap.xml.
+   A página nasce do próprio index.html (topo, menu, rodapé e scripts), então mudança de visual vale para todas.
 
 Os links de fonte nunca vêm do modelo: ele só diz quais notícias da lista usou, e o link é o da lista.
 Uso: python3 tools/post.py            (rotina do dia)
-     python3 tools/post.py --montar   (só remonta o index.html a partir do posts.json)
+     python3 tools/post.py --montar   (só remonta o index.html, as páginas e o sitemap a partir do posts.json)
 Testes: FONTE_ARQUIVO=arquivo.html troca a leitura do site; RESPOSTA_ARQUIVO=arquivo.json troca a chamada da API;
 HOJE=AAAA-MM-DD troca a data.
 """
@@ -24,6 +26,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 import urllib.error
 import urllib.request
 
@@ -31,6 +34,9 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CFG = json.load(open(os.path.join(RAIZ, "tools", "config.json"), encoding="utf-8"))
 ARQ_POSTS = os.path.join(RAIZ, "posts.json")
 ARQ_INDEX = os.path.join(RAIZ, "index.html")
+ARQ_MAPA = os.path.join(RAIZ, "sitemap.xml")
+PASTA_POSTS = os.path.join(RAIZ, "post")
+SITE = "https://" + open(os.path.join(RAIZ, "CNAME"), encoding="utf-8").read().strip()
 BR = dt.timezone(dt.timedelta(hours=-3))
 HOJE = dt.date.fromisoformat(os.environ["HOJE"]) if os.environ.get("HOJE") else dt.datetime.now(BR).date()
 DIAS = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"]
@@ -207,18 +213,18 @@ def html_fontes(post):
 
 def html_post(post):
     pars = "\n".join(f"<p>{e(x)}</p>" for x in post["paragrafos"])
-    return (f'<article class="card" id="post"><span class="tag">{e(post["tag"])}</span>\n<h3>{e(post["titulo"])}</h3>\n{OUVIR}\n{pars}\n{html_fontes(post)}</article>')
+    return (f'<article class="card" id="post"><span class="tag">{e(post["tag"])}</span>\n<h3>{e(post["titulo"])}</h3>\n{OUVIR}\n{pars}\n{html_fontes(post)}\n'
+            f'<p class="fixo"><a href="{caminho(post)}">Página deste post, para guardar ou compartilhar</a></p></article>')
 
 
 def html_arquivo(antigos):
     if not antigos:
         return f'<div class="card"><p class="vazio">{e(CFG["arquivo_vazio"])}</p></div>'
-    blocos = []
+    linhas = []
     for p in antigos[: CFG.get("arquivo_max", 30)]:
         d = dt.date.fromisoformat(p["data"])
-        pars = "".join(f"<p>{e(x)}</p>" for x in p["paragrafos"])
-        blocos.append(f'<details class="card antigo"><summary><time>{d.day:02d}/{d.month:02d}</time><span>{e(p["titulo"])}</span></summary>{pars}{html_fontes(p)}</details>')
-    return "\n".join(blocos)
+        linhas.append(f'<li><time datetime="{p["data"]}">{d.day:02d}/{d.month:02d}</time><a href="{caminho(p)}">{e(p["titulo"])}</a></li>')
+    return '<div class="card"><ul class="lista arq">' + "\n".join(linhas) + "</ul></div>"
 
 
 def html_agenda(agenda):
@@ -232,6 +238,96 @@ def html_agenda(agenda):
     return "\n".join(linhas)
 
 
+# ---------------------------------------------------------------- página própria de cada post e sitemap
+
+def pasta_do_post(post):
+    """Nome da pasta do post. Fica gravado no posts.json ("pagina"), para o endereço nunca mudar."""
+    if not post.get("pagina"):
+        t = unicodedata.normalize("NFKD", post["titulo"].replace("º", "").replace("ª", "")).encode("ascii", "ignore").decode("ascii").lower()
+        t = re.sub(r"[^a-z0-9]+", "-", re.sub(r"(?<=\d)[.,](?=\d)", "", t)).strip("-")
+        if len(t) > 70:
+            t = t[:70].rsplit("-", 1)[0]
+        post["pagina"] = f'{post["data"]}-{t}'
+    if not re.fullmatch(r"\d{4}-\d\d-\d\d-[a-z0-9-]+", post["pagina"]):
+        raise SystemExit(f"post: nome de página inválido: {post['pagina']!r}")
+    return post["pagina"]
+
+
+def caminho(post):
+    return f"/post/{pasta_do_post(post)}/"
+
+
+def resumo(post, n=155):
+    t = " ".join(post["paragrafos"][0].split())
+    return t if len(t) <= n else t[: n - 1].rsplit(" ", 1)[0].rstrip(" ,;:.") + "…"
+
+
+def troca_uma(pagina, padrao, novo, o_que):
+    pagina, n = re.subn(padrao, lambda m: novo, pagina, flags=re.S)
+    if n != 1:
+        raise SystemExit(f"post: esperava achar {o_que} uma vez no index.html e achei {n}")
+    return pagina
+
+
+def html_pagina(base, post, novo, antigo):
+    """Página de um post, a partir do index.html já montado. novo/antigo: vizinhos na linha do tempo."""
+    url, titulo, desc = SITE + caminho(post), post["titulo"], resumo(post)
+    dados = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": titulo, "description": desc, "url": url,
+             "mainEntityOfPage": url, "datePublished": post["data"], "inLanguage": "pt-BR", "image": SITE + "/og.jpg",
+             "author": {"@type": "Organization", "name": "Agenda do Governo", "url": SITE + "/"},
+             "publisher": {"@type": "Organization", "name": "Agenda do Governo", "logo": {"@type": "ImageObject", "url": SITE + "/icon-512.png"}}}
+    p = base
+    p = troca_uma(p, r"<title>.*?</title>", f"<title>{e(titulo)} · Agenda do Governo</title>", "o título")
+    p = troca_uma(p, r'<meta name="claude:search"[^>]*>\n?', "", "o claude:search")
+    p = troca_uma(p, r'<meta name="description"[^>]*>', f'<meta name="description" content="{e(desc)}">', "a descrição")
+    p = troca_uma(p, r'<link rel="canonical"[^>]*>', f'<link rel="canonical" href="{url}">', "o canonical")
+    p = troca_uma(p, r'<meta property="og:type"[^>]*>', f'<meta property="og:type" content="article"><meta property="article:published_time" content="{post["data"]}">', "o og:type")
+    p = troca_uma(p, r'<meta property="og:title"[^>]*>', f'<meta property="og:title" content="{e(titulo)}">', "o og:title")
+    p = troca_uma(p, r'<meta property="og:description"[^>]*>', f'<meta property="og:description" content="{e(desc)}">', "o og:description")
+    p = troca_uma(p, r'<meta property="og:url"[^>]*>', f'<meta property="og:url" content="{url}">', "o og:url")
+    p = troca_uma(p, r'<script type="application/ld\+json">.*?</script>',
+                  '<script type="application/ld+json">' + json.dumps(dados, ensure_ascii=False).replace("<", "\\u003c") + "</script>", "os dados do Google")
+    # menu: as seções ficam na página inicial
+    a, b = p.index('<nav id="gaveta"'), p.index("</nav>")
+    menu = re.sub(r'<a href="#(?!outros)([a-z]+)">', r'<a href="/#\1">', p[a:b]).replace('<a href="/#post">', '<a href="/">', 1)
+    p = p[:a] + menu + p[b:]
+    pars = "\n".join(f"<p>{e(x)}</p>" for x in post["paragrafos"])
+    viz = ""
+    if novo:
+        viz += f'<li><time>Depois</time><a href="{caminho(novo)}">{e(novo["titulo"])}</a></li>'
+    if antigo:
+        viz += f'<li><time>Antes</time><a href="{caminho(antigo)}">{e(antigo["titulo"])}</a></li>'
+    miolo = (f'<main id="conteudo">\n<p class="volta"><a href="/">← Página inicial</a></p>\n'
+             f'<article class="card" id="post"><span class="tag">{e(post["tag"])}</span>\n<h1>{e(titulo)}</h1>\n'
+             f'<p class="sub quando"><time datetime="{post["data"]}">{e(data_longa(post["data"]))}</time> · escrito por inteligência artificial a partir de fontes oficiais</p>\n'
+             f'{OUVIR}\n{pars}\n{html_fontes(post)}</article>\n\n'
+             + (f'<h2 id="mais">Outros posts</h2>\n<div class="card"><ul class="lista arq">{viz}</ul></div>\n\n' if viz else ""))
+    a, b = p.index('<main id="conteudo">'), p.index('<h2 id="outros">')
+    c, d = p.index('<h2 id="como">'), p.index('<footer class="rod">')
+    return p[:a] + miolo + p[b:c] + p[d:]
+
+
+def paginas(posts, base):
+    for i, post in enumerate(posts):
+        pasta = os.path.join(PASTA_POSTS, pasta_do_post(post))
+        os.makedirs(pasta, exist_ok=True)
+        novo, antigo = posts[i - 1] if i else None, posts[i + 1] if i + 1 < len(posts) else None
+        open(os.path.join(pasta, "index.html"), "w", encoding="utf-8").write(html_pagina(base, post, novo, antigo))
+    # o mapa sai das pastas, e não do posts.json, para não perder post antigo que já saiu da lista
+    nomes = sorted((n for n in os.listdir(PASTA_POSTS) if re.fullmatch(r"\d{4}-\d\d-\d\d-[a-z0-9-]+", n)), reverse=True)
+    linhas = [f"  <url><loc>{SITE}/</loc><lastmod>{posts[0]['data']}</lastmod><changefreq>daily</changefreq></url>"]
+    linhas += [f"  <url><loc>{SITE}/post/{n}/</loc><lastmod>{n[:10]}</lastmod></url>" for n in nomes]
+    linhas.append(f"  <url><loc>{SITE}/privacidade/</loc></url>")
+    open(ARQ_MAPA, "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                                + "\n".join(linhas) + "\n</urlset>\n")
+
+
+def grava_posts(posts):
+    for p in posts:
+        pasta_do_post(p)
+    json.dump(posts[: CFG.get("guarda_max", 120)], open(ARQ_POSTS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
 def monta(posts, agenda=None):
     pagina = open(ARQ_INDEX, encoding="utf-8").read()
     atual = posts[0]
@@ -241,6 +337,7 @@ def monta(posts, agenda=None):
     if agenda is not None:
         pagina = troca(pagina, "AGENDA", "\n" + html_agenda(agenda) + "\n")
     open(ARQ_INDEX, "w", encoding="utf-8").write(pagina)
+    paginas(posts, pagina)
 
 
 def impressao(itens):
@@ -254,8 +351,9 @@ def digital(it):
 def main():
     posts = json.load(open(ARQ_POSTS, encoding="utf-8"))
     if "--montar" in sys.argv:
+        grava_posts(posts)
         monta(posts)
-        print("index.html remontado a partir do posts.json")
+        print("index.html, páginas dos posts e sitemap.xml remontados a partir do posts.json")
         return
     pagina = baixa_fonte()
     itens, agenda = (le_goldopeixe if CFG["tipo"] == "goldopeixe" else le_folhinha)(pagina)
@@ -291,7 +389,7 @@ def main():
     post["impressao"] = marca
     post["itens"] = [digital(it) for it in itens]
     posts.insert(0, post)
-    json.dump(posts[: CFG.get("guarda_max", 120)], open(ARQ_POSTS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    grava_posts(posts)
     monta(posts, agenda)
     print("post novo:", post["titulo"])
 
