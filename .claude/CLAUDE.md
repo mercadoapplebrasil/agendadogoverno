@@ -1,6 +1,6 @@
 # Agenda do Governo (agendadogoverno.com.br)
 
-Blog com um post por dia, escrito por IA a partir da Folhinha do Brasil. Site estático no GitHub Pages, branch `main`, pasta raiz. Detalhes: `README.md`.
+Blog com posts diários, sem limite por dia, escrito por IA a partir da Folhinha do Brasil. Site estático no GitHub Pages, branch `main`, pasta raiz. Detalhes: `README.md`.
 
 ## Aqui
 - `posts.json`, `post/` e `sitemap.xml` são do robô `post.yml` (`tools/post.py`). Não editar à mão.

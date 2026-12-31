@@ -1,5 +1,5 @@
 # Post do dia: de segunda a sexta às 6h37, 7h20, 8h07, 9h43 e 11h13 de Brasília (depois da atualização da Folhinha).
-# São vários horários porque o GitHub atrasa ou pula; sai no máximo um post por dia, e só com notícia nova.
+# São vários horários porque o GitHub atrasa ou pula; não há limite de posts por dia, e só sai post com notícia nova.
 # Lê as notícias já conferidas do site-fonte, pede o texto à API da Anthropic e publica. Ver tools/post.py.
 # Precisa do segredo ANTHROPIC_API_KEY (Settings › Secrets and variables › Actions). Sem ele, só atualiza a agenda.
 name: Post do dia
@@ -28,7 +28,7 @@ jobs:
         run: python3 tools/post.py
       - name: publica se mudou
         run: |
-          git add index.html posts.json sitemap.xml post
+          git add index.html posts.json sitemap.xml post tools
           if git diff --cached --quiet; then echo "nada mudou"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
